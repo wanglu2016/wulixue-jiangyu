@@ -39,9 +39,11 @@ function draw(o) { const { x, W:w, H:h } = o, k = v.k; x.clearRect(0,0,w,h);
 const drawO = F.map((_,i) => i).sort((a,b) => F[b].s-F[a].s);
 cv = S.canvas($('#c'), draw); let first = 1; cv.onfit = () => { if (first) { first = 0; home(0); const p = S.hash.get(); if (p.f) { const f = F.find(f => f.n===p.f); if (f) go(f,0); } } };
 const near = (X,Y) => { let b = null, bd = 16**2; for (const f of F) { if (f.y>year) continue; const d = (px(f.X)-X)**2+(py(f.Yy)-Y)**2-f.r*f.r; if (d<bd) { bd = d; b = f; } } return b; };
+// 画面为了拖动会抓走鼠标，按钮上的按下不能传过去，不然点了没反应
+$$('.over button').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
 S.pan(st, v, () => cv.redraw(), { min:() => fitK()*.9, max:5, clamp:v => { v.x = Math.min(cv.W*.8, Math.max(cv.W*.2-W0*v.k, v.x)); v.y = Math.min(cv.H*.8, Math.max(cv.H*.2-H0*v.k, v.y)); }, hover:(X,Y,e) => { const f = near(X,Y); if (f!==hov) { hov = f; cv.redraw(); st.style.cursor = f?'pointer':'grab'; } S.tip(f && `<b>${f.n}</b>${S.yr(f.y)} 年　${f.w}`, e); }, leave:() => { hov = null; cv.redraw(); }, tap:(X,Y) => { const f = near(X,Y); f ? show(f) : clear(); } });
 $('#zi').onclick = () => v.zoom(1.5,cv.W/2,cv.H/2); $('#zo').onclick = () => v.zoom(1/1.5,cv.W/2,cv.H/2); $('#za').onclick = () => { clear(); home(); };
-S.seg($('#ly'), z => { layer = z; legend(); cv.redraw(); });
+S.seg($('#ly'), z => { layer = z; if (z==='nb') { sel = null; way = null; } legend(); cv.redraw(); });
 const legend = window.__lg = () => { $('#lg').innerHTML = ph() ? '' : `<div class="note" style="background:var(--bg);padding:3px 8px">${layer==='k' ? '● 实验与观测　○ 理论　■ 仪器　× 后来被推翻' : `红的 ${F.filter(f => f.nb).length} 项得过诺贝尔奖`}</div>`; };
 legend(); const tab = S.tabs($('#side')), det = $('#det');
 const clear = () => { sel = null; way = null; S.hash.set({}); cv.redraw(); };
