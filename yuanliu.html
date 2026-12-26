@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="fu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>源流｜物理学疆域图</title>
+<meta name="description" content="两千四百年里的几百个物理发现，画成一张时空图。点一个，亮出它的过去光锥和未来光锥：它靠着谁，谁又靠着它。">
+<meta property="og:title" content="源流｜物理学疆域图"><meta property="og:description" content="两千四百年里的几百个物理发现，画成一张时空图。点一个，亮出它的过去光锥和未来光锥：它靠着谁，谁又靠着它。"><meta property="og:image" content="https://wanglu2016.github.io/wulixue-jiangyu/assets/preview-yuanliu.jpg">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="yuanliu" data-pian="fu">
+<main class="two">
+<div class="pic">
+  <div class="stage" id="st"><canvas id="c"></canvas>
+    <div class="over tl"><h1>每个发现都有自己的光锥</h1><p id="cnt"></p></div>
+    <div class="over tr"><div class="seg" id="ly"><button data-v="k">种类</button><button data-v="nb">诺奖</button></div></div>
+    <div class="over br"><button class="btn" id="zi" aria-label="放大">＋</button><button class="btn" id="zo" aria-label="缩小">－</button><button class="btn" id="za">全图</button></div>
+    <div class="over bl" id="lg"></div>
+  </div>
+  <div class="time"><button class="play" id="pl" aria-label="播放"></button><div class="yr" id="yr"></div><canvas id="tc" aria-label="年份"></canvas></div>
+</div>
+<aside class="side" id="side">
+  <div class="tabs"><button data-t="a">此时</button><button data-t="b">这一个</button><button data-t="c">线索</button><button data-t="d">说明</button></div>
+  <div data-t="a"><input type="search" id="q" placeholder="找发现、人物，如 双缝、玻尔、吴健雄" aria-label="搜索"><div id="era"></div></div>
+  <div data-t="b"><div id="det"><p>在图上点一个发现。</p></div></div>
+  <div data-t="c"><h2>线索</h2><p>几条从头走到今天的路。</p><div id="ways"></div></div>
+  <div data-t="d">
+    <h2>这张图怎么看</h2>
+    <p>往上是时间，左右是学问的邻居：天上的在左，粒子和量子在中间偏左，物质在中间偏右，水、沙子和活物在最右。</p>
+    <p>点一个发现，<span style="color:var(--red)">红的</span>往上张开，是它的未来：直接或间接建在它上面的。<span style="color:var(--blue)">蓝的</span>往下张开，是它的过去。锥子外面的，与它互不相干。</p>
+    <p>点的大小看后来有多少东西建在它上面：直接的记 1，隔一层记 ½，再隔一层记 ¼。</p>
+    <h3>请当心</h3>
+    <p class="note">发现由 AI（Claude）挑选、写说明、连线，用程序查过引用和年份次序，近年的几项上网核对过，没有逐条请物理学家看。会有错，也一定有偏心。平均每个只连了一条半线，所以“没有它就少了多少”只能当大势看。</p>
+    <p class="note">诺奖年份含化学奖。年份多取发表或宣布的那一年。</p>
+  </div>
+</aside>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/d-yuanliu.js"></script>
+<script src="assets/yuanliu.js"></script>
+</body>
+</html>

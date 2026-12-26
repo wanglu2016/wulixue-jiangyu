@@ -1,0 +1,27 @@
+title: 常数
+desc: 光速、引力常数、电子的电荷，两百多年里是怎样一步步量准的。再看粒子物理七千次测量：说好的误差，有几成靠得住。
+js: d-changshu.js changshu.js
+---
+<main class="two">
+<div class="pic">
+  <div class="stage" id="st"><canvas id="c"></canvas>
+    <div class="over tl"><h1 id="ttl"></h1><p id="cnt"></p></div>
+    <div class="over tr"><div class="seg" id="vw"><button data-v="a">一个常数</button><button data-v="b">七千次测量</button></div></div>
+  </div>
+  <div class="time" id="zb"><span style="white-space:nowrap">把尺子拉近</span><input type="range" id="z" min="0" max="1" step=".002" value="0" aria-label="把尺子拉近"><span class="n" id="zo" style="min-width:86px;text-align:right"></span></div>
+</div>
+<aside class="side" id="side">
+  <div class="tabs"><button data-t="a">常数</button><button data-t="b">诚实</button><button data-t="d">说明</button></div>
+  <div data-t="a"><div id="det"></div><h3>换一个</h3><ul class="list" id="lst"></ul></div>
+  <div data-t="b"><div id="hon"></div></div>
+  <div data-t="d"><h2>这一页怎么看</h2>
+    <p>一个点是一次测量，竖线是量的人自己说的误差：他有七成把握，真值在这条线里头。红线是今天的值。</p>
+    <p>拖下面的滑块，尺子一格格放大。早年的点飞出去了，后来的点才露出彼此的差别。</p>
+    <p>“七千次测量”把粒子数据组收的每一次测量，都换成同一把尺：离今天的值有几个自己的误差。要是人人都诚实，三分之二该落在一以内，二十次里有一次在二以外，三以外四百次才有一次。</p>
+    <h3>请当心</h3>
+    <p class="note">只比了今天的值至少准三倍的那些量，免得自己跟自己比。粒子数据组早就剔掉过一批不可靠的测量，所以真实的情形只会比图上更糟。有些量后来换了定义，也会显得偏。中微子的质量差和混合角分两种算法，没有算进来。</p>
+    <p class="note">光速、引力常数、电子电荷、哈勃常数、地球年龄的旧值，由 AI 照通行的综述整理，不全。其余曲线直接取自粒子数据组 2026 年的数据库。</p>
+    <p class="note">数据库里有一处看来录错了一位：1986 年推荐的中子质量是 1.008664904，库里写成 1.008665904。没有算进统计。</p>
+  </div>
+</aside>
+</main>

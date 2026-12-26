@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="fu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推演｜物理学疆域图</title>
+<meta name="description" content="十二条物理方程，在浏览器里当场算：双缝、隧穿、氢原子、磁铁、麦克斯韦妖、三体、双摆、水波、涡街、黑洞、近光速、彩虹。">
+<meta property="og:title" content="推演｜物理学疆域图"><meta property="og:description" content="十二条物理方程，在浏览器里当场算：双缝、隧穿、氢原子、磁铁、麦克斯韦妖、三体、双摆、水波、涡街、黑洞、近光速、彩虹。"><meta property="og:image" content="https://wanglu2016.github.io/wulixue-jiangyu/assets/preview-tuiyan.jpg">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="tuiyan" data-pian="fu">
+<main class="two">
+<div class="pic">
+  <div class="stage" id="st"><canvas id="c"></canvas><canvas id="gl"></canvas>
+    <div class="over tl"><h1 id="ttl"></h1><p id="cnt"></p></div>
+    <div class="over br"><button class="btn" id="pz">停一停</button><button class="btn" id="rs">重来</button></div>
+  </div>
+</div>
+<aside class="side" id="side">
+  <div class="tabs"><button data-t="a">这一条</button><button data-t="b">十二条</button><button data-t="d">说明</button></div>
+  <div data-t="a"><div id="det"></div><div id="ctl"></div><div id="say"></div></div>
+  <div data-t="b"><h2>十二条方程</h2><ul class="list" id="lst"></ul></div>
+  <div data-t="d"><h2>说明</h2><p>全部在你的浏览器里现算，没有放录像。每一条都能拖滑块，多数可以直接在画面上点和拖。</p>
+    <p class="note">都是教学用的小模型，单位取得方便就好，参数挑过，让人看得清。双缝按远场公式抽样；隧穿解的是平面上的薛定谔方程；氢原子用的是精确解；磁铁是 256 × 256 的伊辛模型；气体是硬圆盘；涡街用格子玻尔兹曼法，涡的大小别拿去跟真的水比；黑洞是不转的，光线按史瓦西度规逐步积分，盘的颜色和亮度只取个意思；近光速的星星是随机撒的，不是真的星空；彩虹只算水滴里弹一次和两次的光。</p></div>
+</aside>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/tuiyan.js"></script>
+</body>
+</html>

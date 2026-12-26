@@ -1,0 +1,31 @@
+title: 核素
+desc: 三千多种原子核立成一片陆地，寿命就是海拔。让时间涨潮，活得短的先沉下去，看四十六亿年后还剩哪几种。点一个核，看它怎样一步步衰变。
+js: d-hesu.js hesu.js
+---
+<main class="two">
+<div class="pic">
+  <div class="stage" id="st"><canvas id="gl"></canvas><canvas id="c"></canvas>
+    <div class="over tl"><h1>寿命是海拔，时间是潮水</h1><p id="cnt"></p></div>
+    <div class="over tr"><div class="seg" id="ly"><button data-v="m">衰变</button><button data-v="b">结实</button><button data-v="y">年代</button></div><div class="seg" id="vw"><button data-v="3">立体</button><button data-v="2">平面</button></div></div>
+    <div class="over br"><button class="btn" id="zi" aria-label="放大">＋</button><button class="btn" id="zo" aria-label="缩小">－</button><button class="btn" id="za">全图</button></div>
+    <div class="over bl" id="lg"></div>
+  </div>
+  <div class="time"><button class="play" id="pl" aria-label="播放"></button><div class="yr" id="yr" style="min-width:142px"></div><canvas id="tc" aria-label="过去了多久"></canvas></div>
+</div>
+<aside class="side" id="side">
+  <div class="tabs"><button data-t="a">潮水</button><button data-t="b">这一种</button><button data-t="c">发现</button><button data-t="d">说明</button></div>
+  <div data-t="a"><div id="era"></div></div>
+  <div data-t="b"><input type="search" id="q" placeholder="找一种核，如 铀238、U-238、碳14" aria-label="搜索"><div id="det"><p>在图上点一根柱子。</p></div></div>
+  <div data-t="c"><h2>一根根找到的</h2><p id="ytxt"></p><label class="sl"><span>哪一年</span><output class="n" id="oy"></output><input type="range" id="sy" min="1896" max="2020" value="2020"></label><div class="btns"><button class="btn" id="py">从 1896 年放起</button></div><div id="ylist"></div></div>
+  <div data-t="d">
+    <h2>这张图怎么看</h2>
+    <p>往右，中子多一个；往里，质子多一个。一根柱子是一种原子核，高低是它的半衰期，每高一截是十倍。最高的那一道是不会衰变的。</p>
+    <p>物理学家自己就管它叫“稳定谷”“不稳定之海”“稳定岛”。这里照着他们的话搭了出来，只是把谷翻成了山。</p>
+    <p>水面是过去了多久。假如开头每一种都有，水淹过谁，谁就只剩不到一半，再涨一格就几乎没有了。</p>
+    <h3>请当心</h3>
+    <p class="note">数据是 NUBASE2020，收到 2020 年。之后又找到几十种，这里没有。图上灰而矮的一些是推算有、还没见到的，不计入数目。只画基态，不画激发态。</p>
+    <p class="note">衰变链按表里登记的分支比走；表上只写“可能有”的方式，没有别的可走时才算数。裂变之后不再往下追。</p>
+    <p class="note">“稳定”是说至今没有见它衰变过。</p>
+  </div>
+</aside>
+</main>

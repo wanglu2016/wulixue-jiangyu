@@ -1,0 +1,38 @@
+title: 疆域
+desc: 从夸克到宇宙，一万样东西按大小和质量摆在一张图上。一边不许越过黑洞，一边不许越过量子，中间剩下的就是物理学的疆域。拧动光速、普朗克常数、引力常数，国界当场变形。
+js: d-jiangyu.js jiangyu.js
+---
+<main class="two">
+<div class="pic">
+  <div class="stage" id="st"><canvas id="c"></canvas>
+    <div class="over tl ax"><h1>万物都在两堵墙中间</h1><p id="cnt"></p></div>
+    <div class="over br ax"><button class="btn" id="zi" aria-label="放大">＋</button><button class="btn" id="zo" aria-label="缩小">－</button><button class="btn" id="za">全图</button></div>
+  </div>
+  <div class="time"><button class="play" id="pl" aria-label="播放"></button><div class="yr" id="yr"></div><canvas id="tc" aria-label="年份"></canvas></div>
+</div>
+<aside class="side" id="side">
+  <div class="tabs"><button data-t="a">此处</button><button data-t="b">拧常数</button><button data-t="c">一路走过</button><button data-t="d">说明</button></div>
+  <div data-t="a"><input type="search" id="q" placeholder="找一样东西，如 质子、蓝鲸、木星" aria-label="搜索"><div id="det"></div></div>
+  <div data-t="b">
+    <h2>拧常数</h2>
+    <p>国界是三个数划的。拧一下，看哪些东西还站得住。</p>
+    <div id="sl"></div>
+    <div class="btns" id="pre"></div>
+    <div id="res"></div>
+    <p class="note">按数量级估的：原子的大小跟普朗克常数的平方走，恒星靠聚变的温度撑着，冷的星靠电子撑着，超过极限就塌。电子和质子的质量、电荷都没动。</p>
+  </div>
+  <div data-t="c"><h2>一路走过</h2><p>从最小的走到最大的，十四站。</p><ol class="list" id="tour"></ol></div>
+  <div data-t="d">
+    <h2>这张图怎么看</h2>
+    <p>往右越重，往上越大。每一格是十倍。两个方向的十倍画得一样长，所以这是一张有比例尺的地图。</p>
+    <p><b>右边的墙是引力。</b>同样的质量，再小就塌成黑洞，边界是 <span class="i">R</span> <span class="n">= 2</span><span class="i">GM</span><span class="n">/</span><span class="i">c</span><span class="n">²</span>。</p>
+    <p><b>左边的墙是量子。</b>同样的质量，再小就没有“在哪里”可言了，边界是 <span class="i">R</span> <span class="n">=</span> <span class="i">ħ</span><span class="n">/</span><span class="i">Mc</span>。</p>
+    <p>两堵墙在普朗克尺度碰头，恰好成一个直角。那里至今没有人去过，也没有理论讲得清。</p>
+    <p>斜着的长线是同样的密度。从原子到木星，万物几乎排在一条线上：都是原子挨着原子，密度差不多。</p>
+    <h3>请当心</h3>
+    <p class="note">“大小”取半径，长条的取长度的一半。电子、夸克这些基本粒子量不出大小，画在自己的康普顿波长上。星系没有边，取的是量得到的那个范围。银河系连暗物质算在内。</p>
+    <p class="note">可观测宇宙落在墙外面，这不是错。那条墙说的是一个静止的球，而宇宙在膨胀。</p>
+    <p class="note">把万物画在大小和质量两根轴上的画法由来已久，卡尔与里斯 1979 年、莱恩威弗与帕特尔 2023 年都画过。这里的数据、分区和拧常数的算法是另做的。</p>
+  </div>
+</aside>
+</main>

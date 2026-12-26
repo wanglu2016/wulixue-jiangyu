@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="fu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>粒子｜物理学疆域图</title>
+<meta name="description" content="一台能在浏览器里曝光的气泡室。粒子按真实的质量、寿命和衰变比例现场炸开，磁场把它们拧弯，慢的留下粗痕，快的留下细痕。你来认。">
+<meta property="og:title" content="粒子｜物理学疆域图"><meta property="og:description" content="一台能在浏览器里曝光的气泡室。粒子按真实的质量、寿命和衰变比例现场炸开，磁场把它们拧弯，慢的留下粗痕，快的留下细痕。你来认。"><meta property="og:image" content="https://wanglu2016.github.io/wulixue-jiangyu/assets/preview-lizi.jpg">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="lizi" data-pian="fu">
+<main class="two">
+<div class="pic">
+  <div class="stage" id="st"><canvas id="c"></canvas>
+    <div class="over tl"><h1 id="ttl">气泡室</h1><p id="cnt"></p></div>
+    <div class="over tr"><div class="seg" id="vw"><button data-v="c">气泡室</button><button data-v="m">名册</button></div></div>
+    <div class="over br"><button class="btn" id="lb" aria-pressed="true">标名字</button><button class="btn" id="za">全图</button><button class="btn" id="ag">再曝一张</button></div>
+  </div>
+</div>
+<aside class="side" id="side">
+  <div class="tabs"><button data-t="a">曝光</button><button data-t="b">这一张</button><button data-t="c">认一认</button><button data-t="d">说明</button></div>
+  <div data-t="a"><h2>往里面打什么</h2><p>一缸烧到将沸未沸的液氢。带电的粒子穿过去，身后留下一串气泡。</p><div id="pre"></div>
+    <h3>磁场</h3><label class="sl"><span>正的往一边拐，负的往另一边</span><output class="n" id="ob"></output><input type="range" id="sb" min="-3" max="3" step=".1" value="1.8"></label>
+    <h3>单放一个</h3><div class="btns" id="one"></div></div>
+  <div data-t="b"><div id="det"></div></div>
+  <div data-t="c"><h2>认一认</h2><p>当年有成千上万的人，多半是女工，坐在投影台前一张张看这样的底片。她们凭弯的方向认正负，凭弯得急不急认快慢，凭气泡密不密认轻重。</p><div id="quiz"></div></div>
+  <div data-t="d"><h2>这一页怎么算的</h2>
+    <p>粒子的质量、寿命、变成什么、各占几成，都取自粒子数据组 2026 年的数据。每次曝光，程序掷骰子决定谁在哪里衰变、产物往哪里飞，能量和动量守恒。</p>
+    <p>拐弯按磁场算，气泡的疏密按电离的强弱算：越慢，丢的能量越多，气泡越密。跑到没劲了，就停下来。</p>
+    <h3>名册</h3><p>另一张图把三百多种粒子按质量和寿命排开。寿命自己分成三层：散得最快的归强力管，中间归电磁力管，慢的归弱力管。</p>
+    <h3>请当心</h3>
+    <p class="note">反应按相空间均匀撒，没有算真正的动力学，所以角度分布不准。各种反应发生的机会也是我挑的，让你容易看见。光子变成一对电子的机会调高了几倍。气泡室早就不用了，1980 年代以后换成了电子探测器。</p>
+    <p class="note">粒子有正反两种的，名册里都画了。短命的共振态只登记宽度，寿命由宽度换算。</p>
+  </div>
+</aside>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/d-lizi.js"></script>
+<script src="assets/lizi.js"></script>
+</body>
+</html>
