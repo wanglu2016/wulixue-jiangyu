@@ -107,6 +107,8 @@ named.sort((a,b) => (b.star||0)-(a.star||0));
 
 cv = S.canvas($('#c'), draw); let first = true; cv.onfit = () => { if (first) { first = false; home(0); const p = S.hash.get(); if (p.w) { const a = named.find(a => a.n===p.w); if (a) go(a, 0); } } };
 const near = (X, Yy) => { let b = null, bd = 15**2; for (const a of A) { if (a.y>year) continue; const d = (px(a.X)-X)**2 + (py(a.R)-Yy)**2 - (a.big?50:0); if (d<bd) { bd = d; b = a; } } return b; };
+// 画面为了拖动会抓走鼠标，按钮上的按下不能传过去，不然点了没反应
+$$('.over button').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
 S.pan(st, v, () => cv.redraw(), { min:() => fitK()*.9, max:420, clamp:v => { const m = 60; v.x = Math.min(cv.W-m-box[0]*v.k, Math.max(m-box[1]*v.k, v.x)); v.y = Math.min(cv.H-m+box[3]*v.k, Math.max(m+box[2]*v.k, v.y)); },
   hover:(X,Yy,e) => { const a = near(X,Yy); if (a!==hov) { hov = a; cv.redraw(); st.style.cursor = a ? 'pointer' : 'grab'; } if (a) S.tip(`<b>${S.esc(a.n)}</b>${NAME[a.k]}　${S.mass(10**a.m)}　${S.len(2*10**a.r)}`, e); else S.tip(); }, leave:() => { hov = null; cv.redraw(); }, tap:(X,Yy) => { const a = near(X,Yy); if (a) show(a); } });
 $('#zi').onclick = () => v.zoom(1.6,cv.W/2,cv.H/2); $('#zo').onclick = () => v.zoom(1/1.6,cv.W/2,cv.H/2); $('#za').onclick = () => home();
